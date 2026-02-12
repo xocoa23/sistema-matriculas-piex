@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rematrícula - Educação para Todos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Educação para Todos</h1>
+                    <p>Educação Profissional de Qualidade</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#cursos">Cursos</a></li>
+                    <li><a href="index.html#sobre">Sobre</a></li>
+                    <li><a href="matricula.html">Matrícula</a></li>
+                    <li><a href="rematricula.html">Rematrícula</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Form Section -->
+    <section class="form-section-page" style="padding: 3rem 0; background: var(--bg-light); min-height: 80vh;">
+        <div class="container">
+            <div class="form-container">
+                <h1 class="form-title">Formulário de Rematrícula</h1>
+                <p class="form-subtitle">Preencha todos os campos obrigatórios para realizar sua rematrícula</p>
+
+                <div id="alert-container"></div>
+
+                <form id="rematricula-form" enctype="multipart/form-data">
+                    <!-- Identificação -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Identificação</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="matricula">Número de Matrícula <span class="required">*</span></label>
+                                <input type="text" id="matricula" name="matricula" placeholder="Ex: 2024001234" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cpf-rematricula">CPF <span class="required">*</span></label>
+                                <input type="text" id="cpf-rematricula" name="cpf" placeholder="000.000.000-00" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nome-rematricula">Nome Completo <span class="required">*</span></label>
+                            <input type="text" id="nome-rematricula" name="nome_completo" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email-rematricula">E-mail <span class="required">*</span></label>
+                                <input type="email" id="email-rematricula" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone-rematricula">Telefone <span class="required">*</span></label>
+                                <input type="tel" id="telefone-rematricula" name="telefone" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dados do Curso -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Dados do Curso</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="curso-rematricula">Curso <span class="required">*</span></label>
+                                <select id="curso-rematricula" name="curso" required>
+                                    <option value="">Selecione o curso</option>
+                                    <option value="informatica">Informática</option>
+                                    <option value="edificacoes">Edificações</option>
+                                    <option value="eletrotecnica">Eletrotécnica</option>
+                                    <option value="mecanica">Mecânica</option>
+                                    <option value="administracao">Administração</option>
+                                    <option value="enfermagem">Enfermagem</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="turno-rematricula">Turno <span class="required">*</span></label>
+                                <select id="turno-rematricula" name="turno" required>
+                                    <option value="">Selecione o turno</option>
+                                    <option value="manha">Manhã</option>
+                                    <option value="tarde">Tarde</option>
+                                    <option value="noite">Noite</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ano-letivo-rematricula">Ano Letivo <span class="required">*</span></label>
+                                <input type="text" id="ano-letivo-rematricula" name="ano_letivo" placeholder="2025" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="semestre">Semestre <span class="required">*</span></label>
+                                <select id="semestre" name="semestre" required>
+                                    <option value="">Selecione</option>
+                                    <option value="1">1º Semestre</option>
+                                    <option value="2">2º Semestre</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Atualização de Dados -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Atualização de Dados (se houver alteração)</h2>
+                        
+                        <div class="form-group">
+                            <label for="cep-rematricula">CEP</label>
+                            <input type="text" id="cep-rematricula" name="cep" placeholder="00000-000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logradouro-rematricula">Logradouro</label>
+                            <input type="text" id="logradouro-rematricula" name="logradouro" placeholder="Rua, Avenida, etc.">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numero-rematricula">Número</label>
+                                <input type="text" id="numero-rematricula" name="numero">
+                            </div>
+                            <div class="form-group">
+                                <label for="complemento-rematricula">Complemento</label>
+                                <input type="text" id="complemento-rematricula" name="complemento" placeholder="Apto, Bloco, etc.">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bairro-rematricula">Bairro</label>
+                                <input type="text" id="bairro-rematricula" name="bairro">
+                            </div>
+                            <div class="form-group">
+                                <label for="cidade-rematricula">Cidade</label>
+                                <input type="text" id="cidade-rematricula" name="cidade">
+                            </div>
+                            <div class="form-group">
+                                <label for="estado-rematricula">Estado</label>
+                                <select id="estado-rematricula" name="estado">
+                                    <option value="">Selecione</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documentação (se necessário) -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Documentação (anexar apenas se houver alterações)</h2>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">Anexe apenas documentos que foram alterados (PDF, JPG ou PNG - máximo 5MB por arquivo)</p>
+                        
+                        <div class="form-group">
+                            <label for="doc-comprovante-rematricula">Novo Comprovante de Residência (se mudou de endereço)</label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-comprovante-rematricula" name="doc_comprovante" accept=".pdf,.jpg,.jpeg,.png">
+                                <label for="doc-comprovante-rematricula" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-comprovante-rematricula"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-outros-rematricula">Outros Documentos (se necessário)</label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-outros-rematricula" name="doc_outros" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                <label for="doc-outros-rematricula" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste os arquivos</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-outros-rematricula"></div>
+                        </div>
+                    </div>
+
+                    <!-- Termos -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="termos-rematricula" name="termos" required>
+                                <label for="termos-rematricula">Confirmo que desejo realizar a rematrícula e estou ciente das condições <span class="required">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">Enviar Rematrícula</button>
+                        <button type="reset" class="btn btn-reset">Limpar Formulário</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Educação para Todos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="form-validation.js"></script>
+</body>
+</html>
+

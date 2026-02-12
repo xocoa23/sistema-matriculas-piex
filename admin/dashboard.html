@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Portal Administrativo | Educação para Todos</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <!-- Header Admin -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-header-content">
+                <div>
+                    <h1>Portal Administrativo</h1>
+                    <p>Educação para Todos</p>
+                </div>
+                <div class="admin-user-info">
+                    <span id="nome-usuario"></span>
+                    <span class="badge" id="nivel-badge"></span>
+                    <button onclick="fazerLogout()" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="container">
+            <!-- Filtros -->
+            <div class="filters-section">
+                <h2>Filtros</h2>
+                <div class="filters-grid">
+                    <div class="form-group">
+                        <label for="filtro-tipo">Tipo</label>
+                        <select id="filtro-tipo" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="matricula">Matrícula</option>
+                            <option value="rematricula">Rematrícula</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-curso">Curso</label>
+                        <select id="filtro-curso" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="informatica">Informática</option>
+                            <option value="edificacoes">Edificações</option>
+                            <option value="eletrotecnica">Eletrotécnica</option>
+                            <option value="mecanica">Mecânica</option>
+                            <option value="administracao">Administração</option>
+                            <option value="enfermagem">Enfermagem</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-turno">Turno</label>
+                        <select id="filtro-turno" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="manha">Manhã</option>
+                            <option value="tarde">Tarde</option>
+                            <option value="noite">Noite</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="aprovada">Aprovada</option>
+                            <option value="rejeitada">Rejeitada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="filtro-busca">Buscar</label>
+                        <input type="text" id="filtro-busca" class="form-control" placeholder="Nome, CPF, matrícula...">
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button onclick="aplicarFiltros()" class="btn btn-primary">Filtrar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3>Pendentes</h3>
+                    <p class="stat-number" id="stat-pendentes">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Aprovadas</h3>
+                    <p class="stat-number" id="stat-aprovadas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Rejeitadas</h3>
+                    <p class="stat-number" id="stat-rejeitadas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total</h3>
+                    <p class="stat-number" id="stat-total">0</p>
+                </div>
+            </div>
+
+            <!-- Tabela de Solicitações -->
+            <div class="table-section">
+                <h2>Solicitações</h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>Tipo</th>
+                                <th>Curso</th>
+                                <th>Turno</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solicitacoes-tbody">
+                            <!-- Dados serão carregados via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Detalhes -->
+    <div id="modal-detalhes" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="fecharModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Conteúdo será carregado via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content modal-small">
+            <h3 id="modal-confirmacao-titulo"></h3>
+            <p id="modal-confirmacao-texto"></p>
+            <div class="modal-actions">
+                <button onclick="confirmarAcao()" class="btn btn-primary" id="btn-confirmar-sim">Sim</button>
+                <button onclick="cancelarAcao()" class="btn btn-secondary" id="btn-confirmar-nao">Não</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js"></script>
+    <script src="admin-auth.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

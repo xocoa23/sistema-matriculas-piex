@@ -1,0 +1,45 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Uploads
+uploads/
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+nul
+
+# Backups e temporários
+*.bak
+*.backup
+*.tmp
+*.temp
+*~
+
+# Arquivos de chat/cursor
+chat cursor.md
+chat*.md
+
+# Build
+dist/
+build/

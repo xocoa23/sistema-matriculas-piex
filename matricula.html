@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrícula - Educação para Todos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Educação para Todos</h1>
+                    <p>Educação Profissional de Qualidade</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="index.html#cursos">Cursos</a></li>
+                    <li><a href="index.html#sobre">Sobre</a></li>
+                    <li><a href="matricula.html">Matrícula</a></li>
+                    <li><a href="rematricula.html">Rematrícula</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                </ul>
+                <button class="menu-toggle" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Form Section -->
+    <section class="form-section-page" style="padding: 3rem 0; background: var(--bg-light); min-height: 80vh;">
+        <div class="container">
+            <div class="form-container">
+                <h1 class="form-title">Formulário de Matrícula</h1>
+                <p class="form-subtitle">Preencha todos os campos obrigatórios e anexe a documentação necessária</p>
+
+                <div id="alert-container"></div>
+
+                <form id="matricula-form" enctype="multipart/form-data">
+                    <!-- Dados Pessoais -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Dados Pessoais</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nome-completo">Nome Completo <span class="required">*</span></label>
+                                <input type="text" id="nome-completo" name="nome_completo" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cpf">CPF <span class="required">*</span></label>
+                                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rg">RG <span class="required">*</span></label>
+                                <input type="text" id="rg" name="rg" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="orgao-emissor">Órgão Emissor <span class="required">*</span></label>
+                                <input type="text" id="orgao-emissor" name="orgao_emissor" placeholder="SSP/SP" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="data-nascimento">Data de Nascimento <span class="required">*</span></label>
+                                <input type="date" id="data-nascimento" name="data_nascimento" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sexo">Sexo <span class="required">*</span></label>
+                                <select id="sexo" name="sexo" required>
+                                    <option value="">Selecione</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Feminino</option>
+                                    <option value="O">Outro</option>
+                                    <option value="N">Prefiro não informar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="estado-civil">Estado Civil <span class="required">*</span></label>
+                                <select id="estado-civil" name="estado_civil" required>
+                                    <option value="">Selecione</option>
+                                    <option value="solteiro">Solteiro(a)</option>
+                                    <option value="casado">Casado(a)</option>
+                                    <option value="divorciado">Divorciado(a)</option>
+                                    <option value="viuvo">Viúvo(a)</option>
+                                    <option value="uniao-estavel">União Estável</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="nacionalidade">Nacionalidade <span class="required">*</span></label>
+                                <input type="text" id="nacionalidade" name="nacionalidade" value="Brasileira" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-mail <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="telefone">Telefone <span class="required">*</span></label>
+                                <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Endereço -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Endereço</h2>
+                        
+                        <div class="form-group">
+                            <label for="cep">CEP <span class="required">*</span></label>
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="logradouro">Logradouro <span class="required">*</span></label>
+                                <input type="text" id="logradouro" name="logradouro" placeholder="Rua, Avenida, etc." required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numero">Número <span class="required">*</span></label>
+                                <input type="text" id="numero" name="numero" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="complemento">Complemento</label>
+                                <input type="text" id="complemento" name="complemento" placeholder="Apto, Bloco, etc.">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bairro">Bairro <span class="required">*</span></label>
+                                <input type="text" id="bairro" name="bairro" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cidade">Cidade <span class="required">*</span></label>
+                                <input type="text" id="cidade" name="cidade" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="estado">Estado <span class="required">*</span></label>
+                                <select id="estado" name="estado" required>
+                                    <option value="">Selecione</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dados do Curso -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Dados do Curso</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="curso">Curso Desejado <span class="required">*</span></label>
+                                <select id="curso" name="curso" required>
+                                    <option value="">Selecione o curso</option>
+                                    <option value="informatica">Informática</option>
+                                    <option value="edificacoes">Edificações</option>
+                                    <option value="eletrotecnica">Eletrotécnica</option>
+                                    <option value="mecanica">Mecânica</option>
+                                    <option value="administracao">Administração</option>
+                                    <option value="enfermagem">Enfermagem</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="turno">Turno <span class="required">*</span></label>
+                                <select id="turno" name="turno" required>
+                                    <option value="">Selecione o turno</option>
+                                    <option value="manha">Manhã</option>
+                                    <option value="tarde">Tarde</option>
+                                    <option value="noite">Noite</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ano-letivo">Ano Letivo <span class="required">*</span></label>
+                            <input type="text" id="ano-letivo" name="ano_letivo" placeholder="2025" required>
+                        </div>
+                    </div>
+
+                    <!-- Documentação -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Documentação</h2>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">Anexe os documentos solicitados (PDF, JPG ou PNG - máximo 5MB por arquivo)</p>
+                        
+                        <div class="form-group">
+                            <label for="doc-rg">Cópia do RG (frente e verso) <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-rg" name="doc_rg" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="doc-rg" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-rg"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-cpf">Cópia do CPF <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-cpf" name="doc_cpf" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="doc-cpf" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-cpf"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-certidao">Certidão de Nascimento ou Casamento <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-certidao" name="doc_certidao" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="doc-certidao" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-certidao"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-comprovante">Comprovante de Residência <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-comprovante" name="doc_comprovante" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="doc-comprovante" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-comprovante"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-historico">Histórico Escolar do Ensino Médio <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-historico" name="doc_historico" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <label for="doc-historico" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-historico"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="doc-foto">Foto 3x4 <span class="required">*</span></label>
+                            <div class="file-upload">
+                                <input type="file" id="doc-foto" name="doc_foto" accept=".jpg,.jpeg,.png" required>
+                                <label for="doc-foto" class="file-upload-label">
+                                    <span>📄 Clique para selecionar ou arraste o arquivo</span>
+                                </label>
+                            </div>
+                            <div class="file-list" id="file-list-foto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Termos -->
+                    <div class="form-section">
+                        <div class="form-group">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="termos" name="termos" required>
+                                <label for="termos">Declaro que as informações fornecidas são verdadeiras e estou ciente das penalidades por falsidade ideológica <span class="required">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">Enviar Matrícula</button>
+                        <button type="reset" class="btn btn-reset">Limpar Formulário</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Educação para Todos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="form-validation.js"></script>
+</body>
+</html>
+
