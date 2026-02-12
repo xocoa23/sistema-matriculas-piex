@@ -218,16 +218,6 @@ async function simulateFormSubmission(formData, tipo) {
     return await response.json();
     */
 
-    // Por enquanto, apenas logamos os dados
-    console.log(`Dados do formulário de ${tipo}:`);
-    for (const [key, value] of formData.entries()) {
-        if (value instanceof File) {
-            console.log(`${key}: ${value.name} (${value.size} bytes)`);
-        } else {
-            console.log(`${key}: ${value}`);
-        }
-    }
-
     return { success: true };
 }
 
